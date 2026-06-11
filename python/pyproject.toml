@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pinnapi"
+version = "0.1.1"
+description = "Real-time Pinnacle odds & drop alerts in Python — REST snapshots and SSE drop streams from pinnapi.com, the drop-in alternative to the closed Pinnacle API."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+authors = [{ name = "pinnapi", email = "info@pinnapi.com" }]
+keywords = [
+  "pinnacle", "pinnacle-api", "odds", "odds-api", "betting", "sports-betting",
+  "arbitrage", "dropping-odds", "steam-moves", "closing-line-value", "sse",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Internet :: WWW/HTTP",
+]
+dependencies = ["requests>=2.20"]
+
+[project.urls]
+Repository = "https://github.com/pinnapi/pinnapi"
+Issues = "https://github.com/pinnapi/pinnapi/issues"
+Homepage = "https://pinnapi.com"
+Documentation = "https://pinnapi.com/docs"
+"API reference (LLM-friendly)" = "https://pinnapi.com/llms-full.txt"
+Blog = "https://pinnapi.com/blog"
+
+[tool.hatch.build]
+# The monorepo's root .gitignore blanket-ignores *.py (scraper scratch rule);
+# hatchling honors VCS ignores by default and once shipped an EMPTY wheel
+# because of it. Never let repo ignore rules shape the package contents.
+ignore-vcs = true
+exclude = ["**/__pycache__", "**/*.pyc"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pinnapi"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/pinnapi", "README.md", "LICENSE", "tests"]
