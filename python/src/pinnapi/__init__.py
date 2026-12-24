@@ -17,5 +17,5 @@ from .client import (
     RateLimitError,
 )
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 __all__ = ["Client", "PinnapiError", "AuthError", "RateLimitError", "SPORTS", "__version__"]

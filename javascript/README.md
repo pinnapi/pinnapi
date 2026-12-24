@@ -1,6 +1,6 @@
 # pinnapi — Pinnacle odds API for Node.js / TypeScript
 
-Real-time **Pinnacle odds and drop alerts** in JavaScript: REST snapshots of live + prematch markets, and Server-Sent-Events streams that push every odds drop to your code in **~15–40 ms**. Zero dependencies (Node 18+).
+Real-time **Pinnacle odds and drop alerts** in JavaScript: REST snapshots of live + prematch markets, and Server-Sent-Events streams that push every odds drop to your code as it happens. Zero dependencies (Node 18+).
 
 ```bash
 npm install pinnapi
@@ -32,8 +32,8 @@ Stream every market whose price falls past your threshold, the instant it happen
 ```js
 // Requires a plan with SSE (Drops / Edge / Scale)
 for await (const drop of api.streamDrops({ mode: "live", minDrop: 5 })) {
-  console.log(`${drop.home} v ${drop.away} · ${drop.market} ` +
-              `${drop.from} → ${drop.to} (▼${drop.drop_pct}%)`);
+  console.log(`${drop.sport} · ${drop.home} v ${drop.away} · ${drop.sect} ${drop.outcome} ` +
+              `${drop.from_price} → ${drop.to_price} (fair ${drop.nvp})`);
 }
 ```
 
@@ -56,7 +56,7 @@ Pinnacle is the market's reference price — the sharp line the rest of the mark
 | `streamDrops({mode, minDrop})` | SSE `/odds-drop[-prematch]` | Async generator of drop alerts |
 | `health()` / `ping()` | `GET /health` / `/ping` | Service status / liveness |
 
-**Sports** (`SPORTS`): soccer=1, tennis=2, basketball=3, hockey=4, football=5, baseball=6, rugby=7, mma=8, boxing=9, other=10, esports=11, golf=12. TypeScript types ship in the box (`index.d.ts`).
+**Sports** (`SPORTS`): soccer=1, tennis=2, basketball=3, hockey=4, football=5, baseball=6, rugby=7, mma=8, boxing=9, other=10, esports=11, golf=12, cricket=13. TypeScript types ship in the box (`index.d.ts`).
 
 **Errors:** `AuthError` (bad key / plan lacks the surface), `RateLimitError` (with `.retryAfter` seconds), `PinnapiError` (everything else, with `.status` and `.payload`).
 

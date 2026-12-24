@@ -5,11 +5,11 @@
 [![CI](https://github.com/pinnapi/pinnapi/actions/workflows/ci.yml/badge.svg)](https://github.com/pinnapi/pinnapi/actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Official client libraries for **[pinnapi.com](https://pinnapi.com)** — real-time **Pinnacle odds**, **dropping-odds alerts**, and **steam-move detection** over REST, Server-Sent Events, and WebSocket. Live and prematch, across 10+ sports, with **~15–40 ms** frame-to-client latency.
+Official client libraries for **[pinnapi.com](https://pinnapi.com)** — real-time **Pinnacle odds**, **dropping-odds alerts**, and **steam-move detection** over REST, Server-Sent Events, and WebSocket. Live and prematch, across 10+ sports.
 
 > **Does Pinnacle still have a public API?** No. Pinnacle closed its public API on **July 23, 2025** — only bespoke commercial/academic access remains. [pinnapi](https://pinnapi.com) is an independent **drop-in alternative to the Pinnacle API**: the same familiar response shape, served from its own real-time feed. Swap the base URL and API key in existing Pinnacle-style client code; no Pinnacle account needed.
 
-**Get a free trial key in seconds** at [pinnapi.com](https://pinnapi.com/) — no card, no email verification; the key is your login.
+**Get a free trial key in seconds** at [pinnapi.com](https://pinnapi.com/) — no card needed; the key is your login.
 
 ---
 
@@ -35,8 +35,8 @@ fixtures = api.prematch_fixtures(sport_id=SPORTS["tennis"])
 
 # Real-time odds-drop alerts (SSE) — fires the instant a price falls past your threshold
 for drop in api.stream_drops(min_drop=5):
-    print(f'{drop["home"]} v {drop["away"]} · {drop["market"]} '
-          f'{drop["from"]} → {drop["to"]} (▼{drop["drop_pct"]}%)')
+    print(f'{drop["sport"]} · {drop["home"]} v {drop["away"]} · {drop["sect"]} {drop["outcome"]} '
+          f'{drop["from_price"]} → {drop["to_price"]} (fair {drop["nvp"]})')
 ```
 
 ## Quickstart — JavaScript / TypeScript
@@ -49,8 +49,8 @@ const api = new Client("YOUR_KEY");
 const events = await api.markets({ sportId: SPORTS.soccer });
 
 for await (const drop of api.streamDrops({ minDrop: 5 })) {
-  console.log(`${drop.home} v ${drop.away} · ${drop.market}`,
-              drop.from, "→", drop.to, `▼${drop.drop_pct}%`);
+  console.log(`${drop.sport} · ${drop.home} v ${drop.away} · ${drop.sect} ${drop.outcome}`,
+              drop.from_price, "→", drop.to_price, `(fair ${drop.nvp})`);
 }
 ```
 
@@ -71,13 +71,24 @@ Pinnacle is the market's reference price — a low-margin, high-limit book that 
 | **SSE streams** | `/odds-drop`, `/odds-drop-prematch` | Real-time drop alerts (the point of the product) |
 | WebSocket | `/ws/feed` (add-on) | Every raw Pinnacle frame, byte-identical |
 
-Sports: soccer, tennis, basketball, hockey, football, baseball, rugby, MMA, boxing, volleyball/handball, esports, golf. No-vig fair prices included.
+Sports: soccer, tennis, basketball, hockey, football, baseball, rugby, MMA, boxing, volleyball/handball, esports, golf, cricket. No-vig fair prices included.
+
+Stream alerts carry `from_price`, `to_price`, `sect`, `outcome` and `nvp`. The `/api/drops` list uses `from`, `to`, `market` and `drop_pct`.
+
+## Guides
+
+- [Pinnacle API in Python: quick start](https://pinnapi.com/pinnacle-api-python)
+- [How to get an API key](https://pinnapi.com/pinnacle-api-key)
+- [Odds drops explained](https://pinnapi.com/pinnacle-odds-dropper)
+- [Sports, leagues and markets covered](https://pinnapi.com/pinnacle-api-sports-coverage)
+- [Pinnacle API alternatives compared](https://pinnapi.com/pinnacle-api-alternatives)
+- [Service status](https://pinnapi.com/system-status)
 
 ## FAQ
 
 **Is this an alternative to the closed Pinnacle API?** Yes — drop-in compatible response shapes; migrate by swapping base URL + key.
 
-**How fast is it?** ~15–40 ms from Pinnacle frame to your client over SSE/WebSocket. Polled aggregators are typically seconds stale.
+**How fast is it?** Drop alerts and the WebSocket feed are pushed as they happen, so there is no polling interval. Measure the delay from your own server before relying on any figure.
 
 **Is there a free tier?** A free trial key (no card) covers all REST endpoints at 100 requests/day. SSE drop streams are on paid plans, from $99/mo.
 

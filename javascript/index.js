@@ -9,7 +9,7 @@
  *   const api = new Client("YOUR_KEY");
  *   const events = await api.markets({ sportId: SPORTS.soccer });
  *   for await (const drop of api.streamDrops({ minDrop: 5 })) {
- *     console.log(drop.market, drop.from, "->", drop.to, drop.drop_pct);
+ *     console.log(drop.home, drop.away, drop.from_price, "->", drop.to_price, drop.nvp);
  *   }
  *
  * Free trial key in seconds at https://pinnapi.com/ — no card, no Pinnacle
@@ -32,6 +32,7 @@ const SPORTS = Object.freeze({
   other: 10, // volleyball / handball
   esports: 11,
   golf: 12,  // moneyline-only
+  cricket: 13,
 });
 
 class PinnapiError extends Error {

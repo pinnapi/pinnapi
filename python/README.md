@@ -1,6 +1,6 @@
 # pinnapi — Pinnacle odds API for Python
 
-Real-time **Pinnacle odds and drop alerts** in Python: REST snapshots of live + prematch markets, and Server-Sent-Events streams that push every odds drop to your code in **~15–40 ms**.
+Real-time **Pinnacle odds and drop alerts** in Python: REST snapshots of live + prematch markets, and Server-Sent-Events streams that push every odds drop to your code as it happens.
 
 ```bash
 pip install pinnapi
@@ -32,8 +32,8 @@ Stream every market whose price falls past your threshold, the instant it happen
 ```python
 # Requires a plan with SSE (Drops / Edge / Scale)
 for drop in api.stream_drops(mode="live", min_drop=5):
-    print(f'{drop["home"]} v {drop["away"]} · {drop["market"]} '
-          f'{drop["from"]} → {drop["to"]} (▼{drop["drop_pct"]}%)')
+    print(f'{drop["sport"]} · {drop["home"]} v {drop["away"]} · {drop["sect"]} {drop["outcome"]} '
+          f'{drop["from_price"]} → {drop["to_price"]} (fair {drop["nvp"]})')
 ```
 
 `mode="prematch"` streams pre-game drops (optional `recheck=N` holds an alert N seconds and re-verifies before sending). Reconnects automatically on network hiccups; auth/plan errors raise immediately.

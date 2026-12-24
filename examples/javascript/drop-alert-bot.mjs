@@ -16,7 +16,7 @@ const api = new Client(process.env.PINNAPI_KEY);
 console.log("listening for drops… (Ctrl+C to stop)");
 for await (const drop of api.streamDrops({ mode: "live", minDrop: 5 })) {
   console.log(
-    `▼${drop.drop_pct}%  ${drop.sport_name} · ${drop.home} v ${drop.away} · ` +
-    `${drop.market} ${drop.from} → ${drop.to}  (nvp=${drop.nvp})`
+    `${drop.sport} · ${drop.home} v ${drop.away} · ${drop.sect} ${drop.outcome} ` +
+    `${drop.from_price} → ${drop.to_price}  (nvp=${drop.nvp})`
   );
 }

@@ -11,7 +11,7 @@ Quickstart::
     api = Client("YOUR_KEY")
     events = api.markets(sport_id=1)              # live soccer markets
     for drop in api.stream_drops(min_drop=5):     # real-time drop alerts (SSE)
-        print(drop["market"], drop["from"], "->", drop["to"], drop["drop_pct"])
+        print(drop["home"], drop["away"], drop["from_price"], "->", drop["to_price"], drop["nvp"])
 """
 
 from __future__ import annotations
@@ -46,6 +46,7 @@ SPORTS: Dict[str, int] = {
     "other": 10,  # volleyball / handball
     "esports": 11,
     "golf": 12,   # moneyline-only
+    "cricket": 13,
 }
 
 

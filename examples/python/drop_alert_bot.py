@@ -18,7 +18,7 @@ api = Client(os.environ["PINNAPI_KEY"])
 print("listening for drops… (Ctrl+C to stop)")
 for drop in api.stream_drops(mode="live", min_drop=5):
     print(
-        f'▼{drop.get("drop_pct")}%  {drop.get("sport_name")} · '
-        f'{drop.get("home")} v {drop.get("away")} · {drop.get("market")} '
-        f'{drop.get("from")} → {drop.get("to")}  (nvp={drop.get("nvp")})'
+        f'{drop.get("sport")} · {drop.get("home")} v {drop.get("away")} · '
+        f'{drop.get("sect")} {drop.get("outcome")} '
+        f'{drop.get("from_price")} → {drop.get("to_price")}  (nvp={drop.get("nvp")})'
     )

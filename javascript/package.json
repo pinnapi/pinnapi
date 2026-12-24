@@ -1,6 +1,6 @@
 {
   "name": "pinnapi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Real-time Pinnacle odds & drop alerts — REST snapshots and SSE drop streams from pinnapi.com, the drop-in alternative to the closed Pinnacle API. Zero dependencies.",
   "main": "index.js",
   "types": "index.d.ts",

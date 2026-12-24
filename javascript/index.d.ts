@@ -5,7 +5,7 @@ export declare const DEFAULT_BASE_URL: string;
 /** Dropping-odds sport ids accepted by every endpoint's sportId param. */
 export declare const SPORTS: Readonly<{
   soccer: 1; tennis: 2; basketball: 3; hockey: 4; football: 5; baseball: 6;
-  rugby: 7; mma: 8; boxing: 9; other: 10; esports: 11; golf: 12;
+  rugby: 7; mma: 8; boxing: 9; other: 10; esports: 11; golf: 12; cricket: 13;
 }>;
 
 export declare class PinnapiError extends Error {
