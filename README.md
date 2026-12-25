@@ -5,7 +5,7 @@
 [![CI](https://github.com/pinnapi/pinnapi/actions/workflows/ci.yml/badge.svg)](https://github.com/pinnapi/pinnapi/actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Official client libraries for **[pinnapi.com](https://pinnapi.com)** — real-time **Pinnacle odds**, **dropping-odds alerts**, and **steam-move detection** over REST, Server-Sent Events, and WebSocket. Live and prematch, across 10+ sports.
+Official client libraries for **[pinnapi.com](https://pinnapi.com)** — real-time **Pinnacle odds**, **dropping-odds alerts**, and **steam-move detection** over REST, Server-Sent Events, and WebSocket. Live and prematch, across 13+ sports.
 
 > **Does Pinnacle still have a public API?** No. Pinnacle closed its public API on **July 23, 2025** — only bespoke commercial/academic access remains. [pinnapi](https://pinnapi.com) is an independent **drop-in alternative to the Pinnacle API**: the same familiar response shape, served from its own real-time feed. Swap the base URL and API key in existing Pinnacle-style client code; no Pinnacle account needed.
 
@@ -90,7 +90,7 @@ Stream alerts carry `from_price`, `to_price`, `sect`, `outcome` and `nvp`. The `
 
 **How fast is it?** Drop alerts and the WebSocket feed are pushed as they happen, so there is no polling interval. Measure the delay from your own server before relying on any figure.
 
-**Is there a free tier?** A free trial key (no card) covers all REST endpoints at 100 requests/day. SSE drop streams are on paid plans, from $99/mo.
+**Is there a free tier?** A free trial key (no card) covers all REST endpoints at 150 requests/day. SSE drop streams are on paid plans, from $99/mo.
 
 **Historical odds?** No — this is a real-time feed. Buffer the stream yourself, or query `/api/drops` for recent drops.
 
