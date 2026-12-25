@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "pinnapi"
 version = "0.1.2"
-description = "Real-time Pinnacle odds & drop alerts in Python — REST snapshots and SSE drop streams from pinnapi.com, the drop-in alternative to the closed Pinnacle API."
+description = "Pinnacle odds API client for Python: real-time live and prematch Pinnacle odds and drop alerts from pinnapi.com, an independent service. REST snapshots and SSE drop streams."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.8"
