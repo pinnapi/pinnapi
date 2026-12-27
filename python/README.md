@@ -1,116 +1,72 @@
-# pinnapi: Pinnacle odds API clients for Python and Node.js
+# pinnapi — Pinnacle odds API for Python
 
-[![PyPI](https://img.shields.io/pypi/v/pinnapi?label=pip%20install%20pinnapi)](https://pypi.org/project/pinnapi/)
-[![npm](https://img.shields.io/npm/v/pinnapi?label=npm%20install%20pinnapi)](https://www.npmjs.com/package/pinnapi)
-[![CI](https://github.com/pinnapi/pinnapi/actions/workflows/ci.yml/badge.svg)](https://github.com/pinnapi/pinnapi/actions)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-
-**TL;DR:** Pinnacle closed its own public API on 23 July 2025. [pinnapi](https://pinnapi.com) is an independent API for Pinnacle's live and prematch odds across 14 sports, with official Python and Node.js clients: `pip install pinnapi` or `npm install pinnapi`.
-
-- **Free key** at [pinnapi.com](https://pinnapi.com/): 20 requests a minute and 150 a day, live and prematch in real time with no added delay, no card, never expires. No Pinnacle account is needed.
-- **Paid plans from $99 a month** add drop alerts over Server-Sent Events and a raw WebSocket feed of every Pinnacle odds frame.
-- **Speed, measured:** live prices are in the API a median of 149 ms after they reach our servers (99% within 328 ms). Current figures, no key needed: https://pinnapi.com/speed
-- Not affiliated with Pinnacle.
-
-> **Does Pinnacle still have a public API?** No. Pinnacle closed its public API on **July 23, 2025** — only bespoke commercial/academic access remains. [pinnapi](https://pinnapi.com) is an independent **drop-in alternative to the Pinnacle API**: the same familiar response shape, served from its own real-time feed. Swap the base URL and API key in existing Pinnacle-style client code; no Pinnacle account needed.
-
-**Get a free key in seconds** at [pinnapi.com](https://pinnapi.com/) — no card needed; the key is your login.
-
----
-
-## Install
+Real-time **Pinnacle odds and drop alerts** in Python: REST snapshots of live + prematch markets, and Server-Sent-Events streams that push every odds drop to your code as it happens.
 
 ```bash
-pip install pinnapi        # Python 3.8+  (requests only)
-npm install pinnapi        # Node 18+     (zero dependencies, TypeScript types included)
+pip install pinnapi
 ```
 
-## Quickstart — Python
+> **Does Pinnacle still have a public API?** No — Pinnacle closed its public API on **July 23, 2025** (only bespoke commercial/academic access remains). [pinnapi.com](https://pinnapi.com) is an independent drop-in replacement: the same familiar response shape, served from its own real-time feed. No Pinnacle account needed — your API key is your login, and a free key takes seconds (no card).
+
+## Quickstart
 
 ```python
 from pinnapi import Client, SPORTS
 
-api = Client("YOUR_KEY")
+api = Client("YOUR_KEY")  # free key at https://pinnapi.com/
 
-# Live soccer markets — moneyline, spreads, totals, team totals, every period
+# Live soccer markets (moneyline, spreads, totals, team totals — every period)
 events = api.markets(sport_id=SPORTS["soccer"])
 
-# Prematch fixtures
+# Prematch instead of live
 fixtures = api.prematch_fixtures(sport_id=SPORTS["tennis"])
 
-# Real-time odds-drop alerts (SSE) — fires as a price falls past your threshold
-for drop in api.stream_drops(min_drop=5):
+# What just dropped? (queryable buffer, no open connection needed)
+recent = api.drops(mode="live", min_drop_pct=5)
+```
+
+## Real-time drop alerts (SSE)
+
+Stream every market whose price falls past your threshold, as it happens — this is the feed for steam chasing, dropping-odds alerts, and arbitrage windows:
+
+```python
+# Requires a plan with SSE (Drops / Edge / Scale)
+for drop in api.stream_drops(mode="live", min_drop=5):
     print(f'{drop["sport"]} · {drop["home"]} v {drop["away"]} · {drop["sect"]} {drop["outcome"]} '
           f'{drop["from_price"]} → {drop["to_price"]} (fair {drop["nvp"]})')
 ```
 
-## Quickstart — JavaScript / TypeScript
+`mode="prematch"` streams pre-game drops (optional `recheck=N` holds an alert N seconds and re-verifies before sending). Reconnects automatically on network hiccups; auth/plan errors raise immediately.
 
-```js
-import { Client, SPORTS } from "pinnapi";
+## Why Pinnacle's line?
 
-const api = new Client("YOUR_KEY");
+Pinnacle is the market's reference price — the sharp line the rest of the market follows. When it breaks, soft books take seconds to correct; everything in between is your window. A polled aggregator hears about the move on its next cycle; this feed is **push, not poll**.
 
-const events = await api.markets({ sportId: SPORTS.soccer });
+## API surface
 
-for await (const drop of api.streamDrops({ minDrop: 5 })) {
-  console.log(`${drop.sport} · ${drop.home} v ${drop.away} · ${drop.sect} ${drop.outcome}`,
-              drop.from_price, "→", drop.to_price, `(fair ${drop.nvp})`);
-}
-```
-
-More runnable code in [`examples/`](examples/).
-
-## Why Pinnacle odds?
-
-Pinnacle is the market's reference price — a low-margin, high-limit book that moves its line instead of banning winners. That makes its odds the closest thing to a consensus "true" probability, which is why **closing-line value (CLV)** is measured against it. When Pinnacle's line breaks, the soft books take seconds to follow; everything in between is the window for **arbitrage**, **+EV betting**, and **steam chasing**. This feed is push, not poll — you hear about the move when it happens, not on your next request.
-
-## What's in the box
-
-| Surface | Endpoint | Use it for |
+| Method | Endpoint | What it returns |
 |---|---|---|
-| REST markets | `GET /kit/v1/markets` | Live or prematch snapshots for a sport |
-| REST event | `GET /kit/v1/details` | One live event, full structure |
-| REST prematch | `GET /kit/v1/prematch/{fixtures,markets,lines}` | Pre-game boards |
-| Drops buffer | `GET /api/drops` | "What just dropped" without an open connection |
-| **SSE streams** | `/odds-drop`, `/odds-drop-prematch` | Real-time drop alerts (the point of the product) |
-| WebSocket | `/ws/feed` (add-on) | Every raw Pinnacle frame, byte-identical |
+| `markets(sport_id, event_type)` | `GET /kit/v1/markets` | Live (default) or prematch markets for a sport |
+| `details(event_id)` | `GET /kit/v1/details` | One live event |
+| `prematch_fixtures(sport_id)` | `GET /kit/v1/prematch/fixtures` | All prematch fixtures + markets |
+| `prematch_markets(event_id)` | `GET /kit/v1/prematch/markets` | Markets for one prematch event |
+| `prematch_lines(event_id)` | `GET /kit/v1/prematch/lines` | Compact line view |
+| `drops(mode, ...)` | `GET /api/drops` | Recent dropping-odds buffer (filterable) |
+| `stream_drops(mode, min_drop)` | SSE `/odds-drop[-prematch]` | Push stream of drop alerts |
+| `health()` / `ping()` | `GET /health` / `/ping` | Service status / liveness |
 
-Sports: soccer, tennis, basketball, hockey, football, baseball, rugby, MMA, boxing, volleyball/handball, esports, golf, cricket. No-vig fair prices included.
+**Sports** (`SPORTS` dict): soccer=1, tennis=2, basketball=3, hockey=4, football=5, baseball=6, rugby=7, mma=8, boxing=9, other=10, esports=11, golf=12.
 
-Stream alerts carry `from_price`, `to_price`, `sect`, `outcome` and `nvp`. The `/api/drops` list uses `from`, `to`, `market` and `drop_pct`.
+**Errors:** `AuthError` (bad key / plan lacks the surface), `RateLimitError` (with `.retry_after` seconds), `PinnapiError` (everything else, with `.status` and `.payload`).
 
-## Guides
+## Pricing & limits
 
-- [Pinnacle API in Python: quick start](https://pinnapi.com/pinnacle-api-python)
-- [How to get an API key](https://pinnapi.com/pinnacle-api-key)
-- [Odds drops explained](https://pinnapi.com/pinnacle-odds-dropper)
-- [Sports, leagues and markets covered](https://pinnapi.com/pinnacle-api-sports-coverage)
-- [Pinnacle API alternatives compared](https://pinnapi.com/pinnacle-api-alternatives)
-- [Service status](https://pinnapi.com/system-status)
+Free key: 150 REST requests a day (20 a minute), no card, never expires. Paid plans from **$99/mo** (SSE drop streams, 10–30 req/sec REST, raw WebSocket add-on). Full details: [pinnapi.com](https://pinnapi.com/#pricing) · [API docs](https://pinnapi.com/docs) · [LLM-friendly reference](https://pinnapi.com/llms-full.txt).
 
-## FAQ
+## Notes
 
-**Is this an alternative to the closed Pinnacle API?** Yes — drop-in compatible response shapes; migrate by swapping base URL + key.
+- Real-time feed only (live + prematch) — no historical archive; buffer the stream yourself if you need history.
+- One concurrent SSE connection per account per stream (live and prematch counted separately).
+- pinnapi is an independent service, **not affiliated with or endorsed by Pinnacle**.
 
-**How fast is it?** Drop alerts and the WebSocket feed are pushed as they happen, so there is no polling interval. Measure the delay from your own server before relying on any figure.
-
-**Is there a free tier?** A free key (no card, never expires) covers all REST endpoints at 150 requests a day, 20 a minute. SSE drop streams are on paid plans, from $99/mo.
-
-**Historical odds?** No — this is a real-time feed. Buffer the stream yourself, or query `/api/drops` for recent drops.
-
-**Docs?** Human docs at [pinnapi.com/docs](https://pinnapi.com/docs) · LLM-friendly single-file reference at [pinnapi.com/llms-full.txt](https://pinnapi.com/llms-full.txt) · guides on the [blog](https://pinnapi.com/blog).
-
-## Repository layout
-
-```
-python/       pip install pinnapi   — source, tests (unittest)
-javascript/   npm install pinnapi   — source, types, tests (node --test)
-examples/     runnable drop-alert bots in both languages
-```
-
-## Contributing & support
-
-Issues and PRs welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Commercial support: [info@pinnapi.com](mailto:info@pinnapi.com).
-
-pinnapi is an independent service, **not affiliated with or endorsed by Pinnacle**. MIT licensed.
+MIT licensed.

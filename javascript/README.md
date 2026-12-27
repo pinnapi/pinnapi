@@ -6,14 +6,14 @@ Real-time **Pinnacle odds and drop alerts** in JavaScript: REST snapshots of liv
 npm install pinnapi
 ```
 
-> **Does Pinnacle still have a public API?** No — Pinnacle closed its public API on **July 23, 2025** (only bespoke commercial/academic access remains). [pinnapi.com](https://pinnapi.com) is an independent drop-in replacement: the same familiar response shape, served from its own real-time feed. No Pinnacle account needed — your API key is your login, and a free trial key takes seconds (no card).
+> **Does Pinnacle still have a public API?** No — Pinnacle closed its public API on **July 23, 2025** (only bespoke commercial/academic access remains). [pinnapi.com](https://pinnapi.com) is an independent drop-in replacement: the same familiar response shape, served from its own real-time feed. No Pinnacle account needed — your API key is your login, and a free key takes seconds (no card).
 
 ## Quickstart
 
 ```js
 import { Client, SPORTS } from "pinnapi";      // or: const { Client, SPORTS } = require("pinnapi")
 
-const api = new Client("YOUR_KEY");            // free trial key at https://pinnapi.com/
+const api = new Client("YOUR_KEY");            // free key at https://pinnapi.com/
 
 // Live soccer markets (moneyline, spreads, totals, team totals — every period)
 const events = await api.markets({ sportId: SPORTS.soccer });
@@ -27,7 +27,7 @@ const recent = await api.drops({ mode: "live", minDropPct: 5 });
 
 ## Real-time drop alerts (SSE)
 
-Stream every market whose price falls past your threshold, the instant it happens — the feed for steam chasing, dropping-odds alerts, and arbitrage windows:
+Stream every market whose price falls past your threshold, as it happens — the feed for steam chasing, dropping-odds alerts, and arbitrage windows:
 
 ```js
 // Requires a plan with SSE (Drops / Edge / Scale)
@@ -62,7 +62,7 @@ Pinnacle is the market's reference price — the sharp line the rest of the mark
 
 ## Pricing & limits
 
-Free trial: 150 REST requests/day, no card. Paid plans from **$99/mo** (SSE drop streams, 10–30 req/sec REST, raw WebSocket add-on). Full details: [pinnapi.com](https://pinnapi.com/#pricing) · [API docs](https://pinnapi.com/docs) · [LLM-friendly reference](https://pinnapi.com/llms-full.txt) · Python: [`pip install pinnapi`](https://pypi.org/project/pinnapi/).
+Free key: 150 REST requests a day (20 a minute), no card, never expires. Paid plans from **$99/mo** (SSE drop streams, 10–30 req/sec REST, raw WebSocket add-on). Full details: [pinnapi.com](https://pinnapi.com/#pricing) · [API docs](https://pinnapi.com/docs) · [LLM-friendly reference](https://pinnapi.com/llms-full.txt) · Python: [`pip install pinnapi`](https://pypi.org/project/pinnapi/).
 
 ## Notes
 
