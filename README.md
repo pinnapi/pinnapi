@@ -82,12 +82,28 @@ Stream alerts carry `from_price`, `to_price`, `sect`, `outcome` and `nvp`. The `
 
 ## Guides
 
+- [Pinnacle Odds API: what it covers and how to call it](https://pinnapi.com/pinnacle-odds-api)
+- [Pinnacle WebSocket API: the raw live feed](https://pinnapi.com/pinnacle-websocket-api)
+- [How to get Pinnacle odds](https://pinnapi.com/how-to-get-pinnacle-odds)
 - [Pinnacle API in Python: quick start](https://pinnapi.com/pinnacle-api-python)
 - [How to get an API key](https://pinnapi.com/pinnacle-api-key)
 - [Odds drops explained](https://pinnapi.com/pinnacle-odds-dropper)
 - [Sports, leagues and markets covered](https://pinnapi.com/pinnacle-api-sports-coverage)
 - [Pinnacle API alternatives compared](https://pinnapi.com/pinnacle-api-alternatives)
 - [Service status](https://pinnapi.com/system-status)
+
+### Tutorials and explainers
+
+- [Pinnacle Odds API tutorial: from zero to your first live board](https://pinnapi.com/blog/pinnacle-odds-api-tutorial-first-live-response)
+- [Streaming Pinnacle odds over WebSocket: when you need it instead of SSE](https://pinnapi.com/blog/pinnacle-odds-websocket-guide)
+- [Instant alerts when Pinnacle odds drop below your threshold](https://pinnapi.com/blog/pinnacle-odds-drop-alerts)
+- [Building a Pinnacle arbitrage bot in Python: from stream to signal](https://pinnapi.com/blog/build-pinnacle-arbitrage-bot-python)
+- [Calculating no-vig fair odds from Pinnacle lines](https://pinnapi.com/blog/pinnacle-no-vig-fair-odds)
+- [Closing line value (CLV): what it is and how to measure it](https://pinnapi.com/blog/closing-line-value-clv-explained)
+- [Is there a free odds API for Pinnacle lines?](https://pinnapi.com/blog/free-pinnacle-odds-api)
+- [Where is the official Pinnacle API documentation in 2026?](https://pinnapi.com/blog/pinnacle-odds-api-documentation)
+- [Pinnacle API alternative in 2026: how to still get Pinnacle odds](https://pinnapi.com/blog/pinnacle-api-alternative-2026)
+- [Why did Pinnacle shut down its public API?](https://pinnapi.com/blog/why-pinnacle-shut-down-its-api)
 
 ## FAQ
 
