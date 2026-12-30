@@ -1,0 +1,17 @@
+[package]
+name = "pinnapi"
+version = "0.1.0"
+edition = "2021"
+description = "Client for pinnapi.com, the independent real-time Pinnacle odds API: live and prematch odds over REST, odds-drop alerts over SSE."
+license = "MIT"
+repository = "https://github.com/pinnapi/pinnapi"
+homepage = "https://pinnapi.com"
+documentation = "https://pinnapi.com/docs"
+readme = "README.md"
+keywords = ["pinnacle", "odds", "betting", "sports-betting", "api"]
+categories = ["api-bindings"]
+
+[dependencies]
+ureq = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

@@ -1,15 +1,15 @@
-# pinnapi: Pinnacle odds API clients for Python and Node.js
+# pinnapi: Pinnacle odds API clients for Python, Node.js, Go and Rust
 
 [![PyPI](https://img.shields.io/pypi/v/pinnapi?label=pip%20install%20pinnapi)](https://pypi.org/project/pinnapi/)
 [![npm](https://img.shields.io/npm/v/pinnapi?label=npm%20install%20pinnapi)](https://www.npmjs.com/package/pinnapi)
 [![CI](https://github.com/pinnapi/pinnapi/actions/workflows/ci.yml/badge.svg)](https://github.com/pinnapi/pinnapi/actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-**TL;DR:** Pinnacle closed its own public API on 23 July 2025. [pinnapi](https://pinnapi.com) is an independent API for Pinnacle's live and prematch odds across 14 sports, with official Python and Node.js clients: `pip install pinnapi` or `npm install pinnapi`.
+**TL;DR:** Pinnacle closed its own public API on 23 July 2025. [pinnapi](https://pinnapi.com) is an independent API for Pinnacle's live and prematch odds across 14 sports, with official Python, Node.js, Go and Rust clients: `pip install pinnapi` or `npm install pinnapi`.
 
 - **Free key** at [pinnapi.com](https://pinnapi.com/): 20 requests a minute and 150 a day, live and prematch in real time with no added delay, no card, never expires. No Pinnacle account is needed.
 - **Paid plans from $99 a month** add drop alerts over Server-Sent Events and a raw WebSocket feed of every Pinnacle odds frame.
-- **Speed, measured:** live prices are in the API a median of 149 ms after they reach our servers (99% within 328 ms). Current figures, no key needed: https://pinnapi.com/speed
+- **Speed, measured:** live prices are in the API a median of about 50 ms after they reach our servers (99% within about 150 ms). Current figures, no key needed: https://pinnapi.com/speed
 - Not affiliated with Pinnacle.
 
 > **Does Pinnacle still have a public API?** No. Pinnacle closed its public API on **July 23, 2025** — only bespoke commercial/academic access remains. [pinnapi](https://pinnapi.com) is an independent **drop-in alternative to the Pinnacle API**: the same familiar response shape, served from its own real-time feed. Swap the base URL and API key in existing Pinnacle-style client code; no Pinnacle account needed.
@@ -23,6 +23,8 @@
 ```bash
 pip install pinnapi        # Python 3.8+  (requests only)
 npm install pinnapi        # Node 18+     (zero dependencies, TypeScript types included)
+go get github.com/pinnapi/pinnapi/go                         # Go 1.21+   (standard library only)
+cargo add pinnapi --git https://github.com/pinnapi/pinnapi   # Rust       (blocking client)
 ```
 
 ## Quickstart — Python
@@ -60,6 +62,45 @@ for await (const drop of api.streamDrops({ minDrop: 5 })) {
 ```
 
 More runnable code in [`examples/`](examples/).
+
+## Quickstart — Go
+
+```go
+import pinnapi "github.com/pinnapi/pinnapi/go"
+
+api := pinnapi.New("YOUR_KEY")
+ctx := context.Background()
+
+// Live soccer markets (json.RawMessage: unmarshal into your own types)
+events, err := api.Markets(ctx, pinnapi.MarketsParams{SportID: pinnapi.Soccer})
+
+// Every odds drop of 5% or more, pushed as it happens (needs a plan with SSE)
+err = api.StreamDrops(ctx, pinnapi.StreamParams{MinDrop: 5}, func(d pinnapi.Drop) error {
+	fmt.Println(d.Home, "v", d.Away, d.FromPrice, "->", d.ToPrice)
+	return nil
+})
+```
+
+More in [go/](go).
+
+## Quickstart — Rust
+
+```rust
+use pinnapi::{sports, Client, StreamParams};
+
+let api = Client::new("YOUR_KEY");
+
+// Live soccer markets (serde_json::Value)
+let events = api.markets(sports::SOCCER, "live", None)?;
+
+// Every odds drop of 5% or more, pushed as it happens (needs a plan with SSE)
+api.stream_drops(&StreamParams { min_drop: Some(5.0), ..Default::default() }, |d| {
+    println!("{:?} v {:?}: {:?} -> {:?}", d.home, d.away, d.from_price, d.to_price);
+    true
+})?;
+```
+
+More in [rust/](rust).
 
 ## Why Pinnacle odds?
 
@@ -122,7 +163,9 @@ Stream alerts carry `from_price`, `to_price`, `sect`, `outcome` and `nvp`. The `
 ```
 python/       pip install pinnapi   — source, tests (unittest)
 javascript/   npm install pinnapi   — source, types, tests (node --test)
-examples/     runnable drop-alert bots in both languages
+go/           go get github.com/pinnapi/pinnapi/go — source, tests (go test)
+rust/         cargo add pinnapi --git … — source, tests (cargo test)
+examples/     runnable drop-alert bots in Python and JavaScript
 ```
 
 ## Contributing & support
