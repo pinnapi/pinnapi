@@ -102,6 +102,12 @@ api.stream_drops(&StreamParams { min_drop: Some(5.0), ..Default::default() }, |d
 
 More in [rust/](rust).
 
+## Benchmark: pinnapi and PinnFeed side by side
+
+We timed our WebSocket feed against PinnFeed's for two hours of live games on 30 December 2026. Both feeds delivered 613,276 identical price changes, and pinnapi delivered 87.0% of them first.
+
+We ran this test ourselves. The method, the scripts, the result of every segment and the things to keep in mind when reading it are in [benchmarks/pinnapi-vs-pinnfeed](benchmarks/pinnapi-vs-pinnfeed).
+
 ## Why Pinnacle odds?
 
 Pinnacle is the market's reference price — a low-margin, high-limit book that moves its line instead of banning winners. That makes its odds the closest thing to a consensus "true" probability, which is why **closing-line value (CLV)** is measured against it. When Pinnacle's line breaks, the soft books take seconds to follow; everything in between is the window for **arbitrage**, **+EV betting**, and **steam chasing**. This feed is push, not poll — you hear about the move when it happens, not on your next request.
@@ -166,6 +172,7 @@ javascript/   npm install pinnapi   — source, types, tests (node --test)
 go/           go get github.com/pinnapi/pinnapi/go — source, tests (go test)
 rust/         cargo add pinnapi --git … — source, tests (cargo test)
 examples/     runnable drop-alert bots in Python and JavaScript
+benchmarks/   timing tests against other feeds, with scripts and results
 ```
 
 ## Contributing & support

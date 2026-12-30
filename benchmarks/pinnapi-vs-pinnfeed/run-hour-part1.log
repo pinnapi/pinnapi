@@ -1,0 +1,16 @@
+2026-12-30T18:28:33.622Z target 3600 s in segments of 900 s
+2026-12-30T18:28:33.624Z segment 1: starting, 900 s
+2026-12-30T18:43:47.599Z segment 1: done, 900 s, connected pinnapi -> 172.67.148.86; connected pinnfeed -> 16.192.16.206, paired 127358, pinnapi first 110131, PinnFeed first 17227
+2026-12-30T18:43:47.599Z segment 2: starting, 900 s
+2026-12-30T18:58:50.302Z segment 2: done, 900 s, connected pinnapi -> 104.21.39.190; connected pinnfeed -> 16.192.16.206, paired 69309, pinnapi first 61141, PinnFeed first 8168
+2026-12-30T18:58:50.303Z segment 3: starting, 900 s
+2026-12-30T19:07:26.750Z segment 3: done, 514 s (stopped early: pinnfeed closed the connection: 1006), connected pinnapi -> 104.21.39.190; connected pinnfeed -> 16.192.16.206, paired 59257, pinnapi first 52880, PinnFeed first 6377
+2026-12-30T19:07:26.750Z segment 4: starting, 900 s
+2026-12-30T19:07:38.901Z segment 4: FAILED (exit 1, )   } / } / Node.js v20.17.0
+2026-12-30T19:07:38.902Z segment 5: starting, 900 s
+2026-12-30T19:08:59.915Z segment 5: done, 74 s (stopped early: pinnfeed closed the connection: 1006), connected pinnapi -> 172.67.148.86; connected pinnfeed -> 16.192.16.206, paired 10320, pinnapi first 8762, PinnFeed first 1558
+2026-12-30T19:08:59.915Z segment 6: starting, 900 s
+2026-12-30T19:09:01.134Z segment 6: FAILED (exit 1, ) connected pinnapi -> 172.67.148.86 / Not measured: pinnfeed refused the connection: HTTP 429
+2026-12-30T19:09:01.134Z segment 7: starting, 900 s
+2026-12-30T19:09:02.230Z segment 7: FAILED (exit 1, ) connected pinnapi -> 172.67.148.86 / Not measured: pinnfeed refused the connection: HTTP 429
+2026-12-30T19:09:02.230Z FINISHED: observed 2388 s in 4 segments (7 attempts)
