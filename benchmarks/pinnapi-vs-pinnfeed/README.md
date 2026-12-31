@@ -129,7 +129,11 @@ The same test can run on a GitHub machine, so the machine is not ours and the lo
 2. In your fork, open **Settings**, then **Secrets and variables**, then **Actions**, and add two repository secrets: `PINNAPI_KEY` and `PINNFEED_KEY`.
 3. Open the **Actions** tab, choose **Benchmark (pinnapi and PinnFeed)**, and press **Run workflow**. The default is 5 minutes.
 
-The result table appears on the page of the run, with the country and region of the GitHub machine next to both pings. Attached to it as a download are the summary file of each segment, the log, the arrival times of every matched price change (`timings.csv`) and the output of the stricter check. The recording itself is deleted at the end of the run. Every run on GitHub, ours included, is listed in the Actions tab, except run #1, which we deleted (see [Every run](#every-run)).
+The result table appears on the page of the run, with the country and region of the GitHub machine next to both pings. Attached to it as a download are the summary file of each segment, the log, the arrival times of every matched price change (`timings.csv`) and the output of the stricter check. The recording itself is deleted at the end of the run.
+
+Each run also publishes the same files as a release of this repository, named `benchmark-run-<number>` and listed under [Releases](https://github.com/pinnapi/pinnapi/releases). A release is a public download: it needs no GitHub account and does not expire, while the download on a run's page needs a signed-in account and is removed after 90 days. Releases start after run #3, whose files are on its run page only.
+
+Every run on GitHub, ours included, is listed in the Actions tab, except run #1, which we deleted (see [Every run](#every-run)).
 
 ## Every run
 
