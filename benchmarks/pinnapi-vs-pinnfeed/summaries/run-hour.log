@@ -1,6 +1,0 @@
-2026-12-30T19:13:58.986Z target 1212 s in segments of 900 s
-2026-12-30T19:13:58.988Z segment 1: starting, 900 s
-2026-12-30T19:29:02.481Z segment 1: done, 900 s, connected pinnapi -> 104.21.39.190; connected pinnfeed -> 16.192.16.206, paired 99631, pinnapi first 85164, PinnFeed first 14467
-2026-12-30T19:29:02.482Z segment 2: starting, 312 s
-2026-12-30T19:34:17.530Z segment 2: done, 312 s, connected pinnapi -> 172.67.148.86; connected pinnfeed -> 16.192.16.206, paired 39323, pinnapi first 34765, PinnFeed first 4558
-2026-12-30T19:34:17.530Z FINISHED: observed 1212 s in 2 segments (2 attempts)
