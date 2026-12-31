@@ -4,6 +4,8 @@
 # The result table appears on the run's page, with the country and region of the machine next to both pings.
 # Attached to the run as a download: the summary file of each segment, the log, the arrival times of every matched
 # price change (timings.csv: no prices, games or markets) and the output of the stricter check.
+# The same files are published as a release of the repository (benchmark-run-<number>): a public download
+# that needs no GitHub account and does not expire. That is what the write permission below is for.
 # The raw recording is deleted on the machine and never published: it holds PinnFeed's prices.
 name: Benchmark (pinnapi and PinnFeed)
 
@@ -16,7 +18,7 @@ on:
         default: "300"
 
 permissions:
-  contents: read
+  contents: write # only to create the release at the end of a run
 
 concurrency:
   group: benchmark
@@ -90,7 +92,7 @@ jobs:
 
       - name: Result table
         if: always()
-        run: node ci-summary.cjs >> "$GITHUB_STEP_SUMMARY"
+        run: node ci-summary.cjs | tee result-table.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Delete the raw recordings
         if: always()
@@ -112,3 +114,39 @@ jobs:
             benchmarks/pinnapi-vs-pinnfeed/run-hour.json
           if-no-files-found: warn
           retention-days: 90
+
+      - name: Publish the same files as a public release
+        if: always()
+        working-directory: ${{ github.workspace }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_NUMBER: ${{ github.run_number }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          B=benchmarks/pinnapi-vs-pinnfeed
+          OUT="$RUNNER_TEMP/release-files"
+          mkdir -p "$OUT"
+          # Every segment names its summary summary.json, so each copy carries the start time of its segment in the name.
+          for f in "$B"/results/*/summary.json; do
+            if [ -f "$f" ]; then cp "$f" "$OUT/summary-$(basename "$(dirname "$f")").json"; fi
+          done
+          for f in results/timings.csv results/strict-check.txt runner-location.txt run-hour.log run-hour.json; do
+            if [ -f "$B/$f" ]; then cp "$B/$f" "$OUT/"; fi
+          done
+          # Safety net: a raw recording must never be published.
+          find "$OUT" -name 'raw.jsonl*' -delete
+          if [ -z "$(ls -A "$OUT")" ]; then echo "This run produced no files, so there is nothing to release."; exit 0; fi
+          TAG="benchmark-run-$RUN_NUMBER"
+          if [ "$RUN_ATTEMPT" != "1" ]; then TAG="$TAG-attempt-$RUN_ATTEMPT"; fi
+          {
+            echo "Files of benchmark run #$RUN_NUMBER: $RUN_URL"
+            echo
+            echo "The raw recording is not among them: it holds the prices of PinnFeed and is deleted on the machine."
+            echo
+            if [ -f "$B/result-table.md" ]; then cat "$B/result-table.md"; fi
+          } > "$RUNNER_TEMP/release-notes.md"
+          gh release create "$TAG" "$OUT"/* --target "$COMMIT" --latest=false \
+            --title "Benchmark run #$RUN_NUMBER" --notes-file "$RUNNER_TEMP/release-notes.md"
