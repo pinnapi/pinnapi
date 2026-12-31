@@ -1,0 +1,747 @@
+{
+  "startedAt": "2026-12-30T18:43:48.871Z",
+  "endedAt": "2026-12-30T18:58:48.877Z",
+  "observedSeconds": 900,
+  "stoppedEarly": null,
+  "transport": "WebSocket on both sides",
+  "scope": "live events, sport ids 1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "events": {
+    "pinnfeed": 69,
+    "pinnapi": 77,
+    "matched": 59
+  },
+  "selections": {
+    "pinnfeed": 7262,
+    "pinnapi": 7182,
+    "matched": 6835
+  },
+  "changes": {
+    "allSeen": {
+      "pinnfeed": 77678,
+      "pinnapi": 79683
+    },
+    "onMatchedSelections": {
+      "pinnfeed": 71631,
+      "pinnapi": 73708
+    },
+    "paired": 69309,
+    "onlyOneSide": {
+      "pinnfeed": 2322,
+      "pinnapi": 4399
+    }
+  },
+  "pairedChanges": {
+    "n": 69309,
+    "firstByTieThreshold": {
+      "0ms": {
+        "pinnfeedFirst": 8168,
+        "pinnapiFirst": 61141,
+        "tie": 0,
+        "pinnfeedShare": 0.118,
+        "pinnapiShare": 0.882
+      },
+      "10ms": {
+        "pinnfeedFirst": 8088,
+        "pinnapiFirst": 60930,
+        "tie": 291,
+        "pinnfeedShare": 0.117,
+        "pinnapiShare": 0.879
+      },
+      "50ms": {
+        "pinnfeedFirst": 7794,
+        "pinnapiFirst": 59854,
+        "tie": 1661,
+        "pinnfeedShare": 0.112,
+        "pinnapiShare": 0.864
+      },
+      "100ms": {
+        "pinnfeedFirst": 6735,
+        "pinnapiFirst": 57573,
+        "tie": 5001,
+        "pinnfeedShare": 0.097,
+        "pinnapiShare": 0.831
+      }
+    },
+    "differenceMs": {
+      "p10": -93,
+      "p25": 320,
+      "median": 1400,
+      "p75": 5319,
+      "p90": 8265,
+      "mean": 2937
+    }
+  },
+  "histogramMs": {
+    "-Infinity..-5000": 433,
+    "-5000..-2000": 139,
+    "-2000..-1000": 202,
+    "-1000..-500": 1277,
+    "-500..-250": 3673,
+    "-250..-100": 1011,
+    "-100..-50": 1059,
+    "-50..-10": 294,
+    "-10..0": 80,
+    "0..10": 211,
+    "10..50": 1076,
+    "50..100": 2281,
+    "100..250": 4374,
+    "250..500": 3734,
+    "500..1000": 11322,
+    "1000..2000": 6232,
+    "2000..5000": 13191,
+    "5000..Infinity": 18720
+  },
+  "distinctMoves": {
+    "n": 2096,
+    "firstByTieThreshold": {
+      "0ms": {
+        "pinnfeedFirst": 344,
+        "pinnapiFirst": 1752,
+        "tie": 0,
+        "pinnfeedShare": 0.164,
+        "pinnapiShare": 0.836
+      },
+      "10ms": {
+        "pinnfeedFirst": 342,
+        "pinnapiFirst": 1747,
+        "tie": 7,
+        "pinnfeedShare": 0.163,
+        "pinnapiShare": 0.833
+      },
+      "50ms": {
+        "pinnfeedFirst": 335,
+        "pinnapiFirst": 1727,
+        "tie": 34,
+        "pinnfeedShare": 0.16,
+        "pinnapiShare": 0.824
+      },
+      "100ms": {
+        "pinnfeedFirst": 308,
+        "pinnapiFirst": 1665,
+        "tie": 123,
+        "pinnfeedShare": 0.147,
+        "pinnapiShare": 0.794
+      }
+    },
+    "differenceMs": {
+      "p10": -384,
+      "p25": 196,
+      "median": 1284,
+      "p75": 5285,
+      "p90": 8375,
+      "mean": 2762
+    }
+  },
+  "eventSports": {
+    "1642606053": 5,
+    "1642693897": 2,
+    "1642706892": 1,
+    "1642707421": 1,
+    "1642707423": 1,
+    "1642707503": 1,
+    "1642707540": 1,
+    "1642707665": 1,
+    "1642707676": 1,
+    "1642707726": 1,
+    "1642707921": 1,
+    "1642707924": 1,
+    "1642709716": 1,
+    "1642709796": 1,
+    "1642709833": 1,
+    "1642709958": 1,
+    "1642710818": 3,
+    "1642710822": 3,
+    "1642710823": 3,
+    "1642710825": 3,
+    "1642710827": 3,
+    "1642710830": 3,
+    "1642710832": 3,
+    "1642711171": 3,
+    "1642711172": 3,
+    "1642711173": 3,
+    "1642711174": 3,
+    "1642711176": 3,
+    "1642711177": 3,
+    "1642711179": 3,
+    "1642712595": 3,
+    "1642712597": 3,
+    "1642712600": 3,
+    "1642712601": 3,
+    "1642712602": 3,
+    "1642712603": 3,
+    "1642712604": 3,
+    "1642713497": 3,
+    "1642713513": 3,
+    "1642713514": 3,
+    "1642713515": 3,
+    "1642722700": 4,
+    "1642722701": 4,
+    "1642722702": 4,
+    "1642722706": 4,
+    "1642722707": 4,
+    "1642723823": 4,
+    "1642723824": 4,
+    "1642723825": 4,
+    "1642723827": 4,
+    "1642725333": 1,
+    "1642725334": 1,
+    "1642725500": 4,
+    "1642725505": 4,
+    "1642725509": 4,
+    "1642725511": 4,
+    "1642725515": 4,
+    "1642725518": 4,
+    "1642725520": 4,
+    "1642725521": 1,
+    "1642725576": 4,
+    "1642725581": 4,
+    "1642725679": 1,
+    "1642725680": 1,
+    "1642725993": 1,
+    "1642725994": 1,
+    "1642726336": 4,
+    "1642726337": 4,
+    "1642726338": 4,
+    "1642726339": 4,
+    "1642726912": 4,
+    "1642727016": 4,
+    "1642744601": 1,
+    "1642745503": 1,
+    "1642746296": 3,
+    "1642746297": 3,
+    "1642747741": 3
+  },
+  "bySport": {
+    "1": {
+      "events": 5,
+      "changes": {
+        "n": 4613,
+        "firstByTieThreshold": {
+          "0ms": {
+            "pinnfeedFirst": 241,
+            "pinnapiFirst": 4372,
+            "tie": 0,
+            "pinnfeedShare": 0.052,
+            "pinnapiShare": 0.948
+          },
+          "10ms": {
+            "pinnfeedFirst": 241,
+            "pinnapiFirst": 4372,
+            "tie": 0,
+            "pinnfeedShare": 0.052,
+            "pinnapiShare": 0.948
+          },
+          "50ms": {
+            "pinnfeedFirst": 241,
+            "pinnapiFirst": 4372,
+            "tie": 0,
+            "pinnfeedShare": 0.052,
+            "pinnapiShare": 0.948
+          },
+          "100ms": {
+            "pinnfeedFirst": 212,
+            "pinnapiFirst": 4372,
+            "tie": 29,
+            "pinnfeedShare": 0.046,
+            "pinnapiShare": 0.948
+          }
+        },
+        "differenceMs": {
+          "p10": 528,
+          "p25": 2078,
+          "median": 3836,
+          "p75": 9023,
+          "p90": 11230,
+          "mean": 5253
+        }
+      },
+      "moves": {
+        "n": 219,
+        "firstByTieThreshold": {
+          "0ms": {
+            "pinnfeedFirst": 32,
+            "pinnapiFirst": 187,
+            "tie": 0,
+            "pinnfeedShare": 0.146,
+            "pinnapiShare": 0.854
+          },
+          "10ms": {
+            "pinnfeedFirst": 32,
+            "pinnapiFirst": 187,
+            "tie": 0,
+            "pinnfeedShare": 0.146,
+            "pinnapiShare": 0.854
+          },
+          "50ms": {
+            "pinnfeedFirst": 32,
+            "pinnapiFirst": 187,
+            "tie": 0,
+            "pinnfeedShare": 0.146,
+            "pinnapiShare": 0.854
+          },
+          "100ms": {
+            "pinnfeedFirst": 31,
+            "pinnapiFirst": 187,
+            "tie": 1,
+            "pinnfeedShare": 0.142,
+            "pinnapiShare": 0.854
+          }
+        },
+        "differenceMs": {
+          "p10": -351,
+          "p25": 1284,
+          "median": 3501,
+          "p75": 7981,
+          "p90": 10362,
+          "mean": 3872
+        }
+      }
+    },
+    "2": {
+      "events": 1,
+      "changes": {
+        "n": 64,
+        "firstByTieThreshold": {
+          "0ms": {
+            "pinnfeedFirst": 6,
+            "pinnapiFirst": 58,
+            "tie": 0,
+            "pinnfeedShare": 0.094,
+            "pinnapiShare": 0.906
+          },
+          "10ms": {
+            "pinnfeedFirst": 6,
+            "pinnapiFirst": 56,
+            "tie": 2,
+            "pinnfeedShare": 0.094,
+            "pinnapiShare": 0.875
+          },
+          "50ms": {
+            "pinnfeedFirst": 6,
+            "pinnapiFirst": 54,
+            "tie": 4,
+            "pinnfeedShare": 0.094,
+            "pinnapiShare": 0.844
+          },
+          "100ms": {
+            "pinnfeedFirst": 6,
+            "pinnapiFirst": 54,
+            "tie": 4,
+            "pinnfeedShare": 0.094,
+            "pinnapiShare": 0.844
+          }
+        },
+        "differenceMs": {
+          "p10": 3,
+          "p25": 494,
+          "median": 1317,
+          "p75": 5736,
+          "p90": 8306,
+          "mean": 3132
+        }
+      },
+      "moves": {
+        "n": 32,
+        "firstByTieThreshold": {
+          "0ms": {
+            "pinnfeedFirst": 3,
+            "pinnapiFirst": 29,
+            "tie": 0,
+            "pinnfeedShare": 0.094,
+            "pinnapiShare": 0.906
+          },
+          "10ms": {
+            "pinnfeedFirst": 3,
+            "pinnapiFirst": 28,
+            "tie": 1,
+            "pinnfeedShare": 0.094,
+            "pinnapiShare": 0.875
+          },
+          "50ms": {
+            "pinnfeedFirst": 3,
+            "pinnapiFirst": 27,
+            "tie": 2,
+            "pinnfeedShare": 0.094,
+            "pinnapiShare": 0.844
+          },
+          "100ms": {
+            "pinnfeedFirst": 3,
+            "pinnapiFirst": 27,
+            "tie": 2,
+            "pinnfeedShare": 0.094,
+            "pinnapiShare": 0.844
+          }
+        },
+        "differenceMs": {
+          "p10": 6,
+          "p25": 494,
+          "median": 1317,
+          "p75": 5737,
+          "p90": 8198,
+          "mean": 3132
+        }
+      }
+    },
+    "3": {
+      "events": 27,
+      "changes": {
+        "n": 48179,
+        "firstByTieThreshold": {
+          "0ms": {
+            "pinnfeedFirst": 6032,
+            "pinnapiFirst": 42147,
+            "tie": 0,
+            "pinnfeedShare": 0.125,
+            "pinnapiShare": 0.875
+          },
+          "10ms": {
+            "pinnfeedFirst": 5952,
+            "pinnapiFirst": 41958,
+            "tie": 269,
+            "pinnfeedShare": 0.124,
+            "pinnapiShare": 0.871
+          },
+          "50ms": {
+            "pinnfeedFirst": 5676,
+            "pinnapiFirst": 40926,
+            "tie": 1577,
+            "pinnfeedShare": 0.118,
+            "pinnapiShare": 0.849
+          },
+          "100ms": {
+            "pinnfeedFirst": 4793,
+            "pinnapiFirst": 38772,
+            "tie": 4614,
+            "pinnfeedShare": 0.099,
+            "pinnapiShare": 0.805
+          }
+        },
+        "differenceMs": {
+          "p10": -98,
+          "p25": 216,
+          "median": 1235,
+          "p75": 5107,
+          "p90": 8042,
+          "mean": 2678
+        }
+      },
+      "moves": {
+        "n": 1200,
+        "firstByTieThreshold": {
+          "0ms": {
+            "pinnfeedFirst": 230,
+            "pinnapiFirst": 970,
+            "tie": 0,
+            "pinnfeedShare": 0.192,
+            "pinnapiShare": 0.808
+          },
+          "10ms": {
+            "pinnfeedFirst": 228,
+            "pinnapiFirst": 966,
+            "tie": 6,
+            "pinnfeedShare": 0.19,
+            "pinnapiShare": 0.805
+          },
+          "50ms": {
+            "pinnfeedFirst": 222,
+            "pinnapiFirst": 948,
+            "tie": 30,
+            "pinnfeedShare": 0.185,
+            "pinnapiShare": 0.79
+          },
+          "100ms": {
+            "pinnfeedFirst": 202,
+            "pinnapiFirst": 889,
+            "tie": 109,
+            "pinnfeedShare": 0.168,
+            "pinnapiShare": 0.741
+          }
+        },
+        "differenceMs": {
+          "p10": -476,
+          "p25": 93,
+          "median": 980,
+          "p75": 4772,
+          "p90": 7786,
+          "mean": 2386
+        }
+      }
+    },
+    "4": {
+      "events": 23,
+      "changes": {
+        "n": 14895,
+        "firstByTieThreshold": {
+          "0ms": {
+            "pinnfeedFirst": 1746,
+            "pinnapiFirst": 13149,
+            "tie": 0,
+            "pinnfeedShare": 0.117,
+            "pinnapiShare": 0.883
+          },
+          "10ms": {
+            "pinnfeedFirst": 1746,
+            "pinnapiFirst": 13129,
+            "tie": 20,
+            "pinnfeedShare": 0.117,
+            "pinnapiShare": 0.881
+          },
+          "50ms": {
+            "pinnfeedFirst": 1728,
+            "pinnapiFirst": 13087,
+            "tie": 80,
+            "pinnfeedShare": 0.116,
+            "pinnapiShare": 0.879
+          },
+          "100ms": {
+            "pinnfeedFirst": 1626,
+            "pinnapiFirst": 12960,
+            "tie": 309,
+            "pinnfeedShare": 0.109,
+            "pinnapiShare": 0.87
+          }
+        },
+        "differenceMs": {
+          "p10": -221,
+          "p25": 510,
+          "median": 928,
+          "p75": 5431,
+          "p90": 8512,
+          "mean": 3045
+        }
+      },
+      "moves": {
+        "n": 561,
+        "firstByTieThreshold": {
+          "0ms": {
+            "pinnfeedFirst": 69,
+            "pinnapiFirst": 492,
+            "tie": 0,
+            "pinnfeedShare": 0.123,
+            "pinnapiShare": 0.877
+          },
+          "10ms": {
+            "pinnfeedFirst": 69,
+            "pinnapiFirst": 492,
+            "tie": 0,
+            "pinnfeedShare": 0.123,
+            "pinnapiShare": 0.877
+          },
+          "50ms": {
+            "pinnfeedFirst": 68,
+            "pinnapiFirst": 491,
+            "tie": 2,
+            "pinnfeedShare": 0.121,
+            "pinnapiShare": 0.875
+          },
+          "100ms": {
+            "pinnfeedFirst": 64,
+            "pinnapiFirst": 488,
+            "tie": 9,
+            "pinnfeedShare": 0.114,
+            "pinnapiShare": 0.87
+          }
+        },
+        "differenceMs": {
+          "p10": -241,
+          "p25": 487,
+          "median": 1266,
+          "p75": 5805,
+          "p90": 8786,
+          "mean": 3044
+        }
+      }
+    },
+    "5": {
+      "events": 1,
+      "changes": {
+        "n": 1558,
+        "firstByTieThreshold": {
+          "0ms": {
+            "pinnfeedFirst": 143,
+            "pinnapiFirst": 1415,
+            "tie": 0,
+            "pinnfeedShare": 0.092,
+            "pinnapiShare": 0.908
+          },
+          "10ms": {
+            "pinnfeedFirst": 143,
+            "pinnapiFirst": 1415,
+            "tie": 0,
+            "pinnfeedShare": 0.092,
+            "pinnapiShare": 0.908
+          },
+          "50ms": {
+            "pinnfeedFirst": 143,
+            "pinnapiFirst": 1415,
+            "tie": 0,
+            "pinnfeedShare": 0.092,
+            "pinnapiShare": 0.908
+          },
+          "100ms": {
+            "pinnfeedFirst": 98,
+            "pinnapiFirst": 1415,
+            "tie": 45,
+            "pinnfeedShare": 0.063,
+            "pinnapiShare": 0.908
+          }
+        },
+        "differenceMs": {
+          "p10": 195,
+          "p25": 692,
+          "median": 1218,
+          "p75": 5463,
+          "p90": 7563,
+          "mean": 3037
+        }
+      },
+      "moves": {
+        "n": 84,
+        "firstByTieThreshold": {
+          "0ms": {
+            "pinnfeedFirst": 10,
+            "pinnapiFirst": 74,
+            "tie": 0,
+            "pinnfeedShare": 0.119,
+            "pinnapiShare": 0.881
+          },
+          "10ms": {
+            "pinnfeedFirst": 10,
+            "pinnapiFirst": 74,
+            "tie": 0,
+            "pinnfeedShare": 0.119,
+            "pinnapiShare": 0.881
+          },
+          "50ms": {
+            "pinnfeedFirst": 10,
+            "pinnapiFirst": 74,
+            "tie": 0,
+            "pinnfeedShare": 0.119,
+            "pinnapiShare": 0.881
+          },
+          "100ms": {
+            "pinnfeedFirst": 8,
+            "pinnapiFirst": 74,
+            "tie": 2,
+            "pinnfeedShare": 0.095,
+            "pinnapiShare": 0.881
+          }
+        },
+        "differenceMs": {
+          "p10": -72,
+          "p25": 691,
+          "median": 1370,
+          "p75": 5365,
+          "p90": 7537,
+          "mean": 3211
+        }
+      }
+    }
+  },
+  "traffic": {
+    "pinnfeed": {
+      "messages": 5009,
+      "textBytes": 26126143,
+      "types": {
+        "delta": 4964,
+        "ping": 45
+      },
+      "dataMessages": 4964,
+      "messagesWithNoPriceChange": 1234,
+      "medianPricesPerMessage": 19,
+      "within5msOfPrevious": 0.441,
+      "longestGapMs": 6191
+    },
+    "pinnapi": {
+      "messages": 8416,
+      "textBytes": 78446222,
+      "types": {
+        "live:upd": 8181,
+        "live:del": 205,
+        "ping": 30
+      },
+      "dataMessages": 8386,
+      "messagesWithNoPriceChange": 4961,
+      "medianPricesPerMessage": 53,
+      "within5msOfPrevious": 0.398,
+      "longestGapMs": 3976
+    }
+  },
+  "ageOnArrivalMs": {
+    "messageSendStamp": {
+      "pinnfeed": {
+        "n": 4964,
+        "median": -921,
+        "medianClockCorrected": 330
+      },
+      "pinnapi": {
+        "n": 8386,
+        "median": -1131,
+        "medianClockCorrected": 120
+      }
+    },
+    "pinnfeedPriceStamp": {
+      "n": 77678,
+      "median": -655,
+      "medianClockCorrected": 596
+    }
+  },
+  "connection": {
+    "connectMs": {
+      "pinnapi": 214,
+      "pinnfeed": 293
+    },
+    "thisProcessLongestPauseMs": 71,
+    "wireBytes": {
+      "pinnfeed": 3254840,
+      "pinnapi": 78480812
+    },
+    "pingRoundTripMs": {
+      "pinnfeed": {
+        "n": 89,
+        "median": 1391,
+        "max": 5806
+      },
+      "pinnapi": {
+        "n": 89,
+        "median": 71,
+        "max": 486
+      },
+      "pinnwire": {
+        "n": 0,
+        "median": null,
+        "max": null
+      },
+      "pinnodds": {
+        "n": 0,
+        "median": null,
+        "max": null
+      }
+    },
+    "events": [
+      {
+        "service": "pinnfeed",
+        "event": "close",
+        "code": 1000,
+        "expected": true,
+        "t": 901334.0221
+      },
+      {
+        "service": "pinnapi",
+        "event": "close",
+        "code": 1000,
+        "expected": true,
+        "t": 901334.4789
+      }
+    ]
+  },
+  "serverClockMinusThisPcMs": {
+    "pinnfeed": 1251,
+    "pinnapi": 967
+  },
+  "notes": [
+    "Difference = PinnFeed minus PinnAPI: negative means PinnFeed first, positive means PinnAPI first.",
+    "Matched by Pinnacle event id and market key only. Live copies of one match with different event ids are not matched.",
+    "Ages use this PC's clock; the corrected figures add the server clock offset measured against PinnFeed."
+  ]
+}

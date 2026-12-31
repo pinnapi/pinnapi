@@ -6,6 +6,8 @@ const fs = require("fs"), path = require("path"), { spawnSync } = require("child
 const HERE = __dirname, TOTAL = +(process.argv[2] || 3600), SEG = +(process.argv[3] || 900);
 const LOG = path.join(HERE, "run-hour.log"), OUT = path.join(HERE, "run-hour.json");
 const log = (s) => { const line = new Date().toISOString() + " " + s; fs.appendFileSync(LOG, line + "\n"); console.log(line); };
+const WAIT_AFTER_FAILURE_S = 60; // a refused or crashed attempt is not retried at once
+const sleep = (s) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, s * 1000);
 const redact = (s) => String(s).replace(/(ps_live_|key=)[A-Za-z0-9_-]+/g, "$1<hidden>");
 
 // Integrity check before every segment: the hosts file of the test machine may not redirect a feed domain.
@@ -29,7 +31,7 @@ while (observed < TOTAL - 5 && attempts < Math.ceil(TOTAL / SEG) + 3) {
   const connected = out.split(/\r?\n/).filter((l) => l.startsWith("connected"));
   const dirLine = out.split(/\r?\n/).find((l) => /results[\\/]\d{4}-/.test(l) && !l.includes("{"));
   let summary = null; if (dirLine) { try { summary = JSON.parse(fs.readFileSync(path.join(dirLine.trim(), "summary.json"), "utf8")); } catch {} }
-  if (!summary) { log(`segment ${attempts}: FAILED (exit ${r.status}, ${r.signal || ""}) ${out.split(/\r?\n/).filter(Boolean).slice(-3).join(" / ").slice(0, 300)}`); continue; }
+  if (!summary) { log(`segment ${attempts}: FAILED (exit ${r.status}, ${r.signal || ""}) ${out.split(/\r?\n/).filter(Boolean).slice(-3).join(" / ").slice(0, 300)}`); log(`waiting ${WAIT_AFTER_FAILURE_S} s before the next attempt`); sleep(WAIT_AFTER_FAILURE_S); continue; }
   const loop = connected.some((l) => /->\s*(127\.|::1)/.test(l));
   observed += summary.observedSeconds || 0;
   segments.push({ dir: dirLine.trim(), connected, viaLoopback: loop, observedSeconds: summary.observedSeconds, stoppedEarly: summary.stoppedEarly });
