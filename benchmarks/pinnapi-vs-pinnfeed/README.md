@@ -8,7 +8,7 @@
 
 That measurement was one evening, from one machine. PinnFeed's connection was often slow to answer during it; see [Reading this measurement](#reading-this-measurement).
 
-**Second location:** the same test also runs on GitHub's own machines, which we do not control. The first finished run there, from the US on 31 December, was only 60 seconds long: pinnapi was first on 78.5% of 582 shared price changes. That is too small to prove much, so longer runs are started there by hand. Results are in the [Actions tab](https://github.com/pinnapi/pinnapi/actions/workflows/benchmark.yml). The script and the keys are still ours, so this is a second location, not an independent test.
+**Second location:** the same test also runs on GitHub's own machines, which we do not control. In a 15-minute run from the US on 31 December, both feeds delivered 69,056 identical price changes and pinnapi delivered 80.6% of them first. PinnFeed's median ping was the quicker one in that run: 156 ms against 184 ms. Results are in the [Actions tab](https://github.com/pinnapi/pinnapi/actions/workflows/benchmark.yml). The script and the keys are still ours, so this is a second location, not an independent test.
 
 ## 30 December 2026: two hours from our machine
 
@@ -73,6 +73,7 @@ Gap between the two arrivals of the same price change, both hours:
 
 - **PinnFeed's connection was often slow to answer, but not always.** In eight of the ten segments its WebSocket ping round trip was between 0.2 and 3.9 seconds at the median, against 0.07 seconds for pinnapi, and it closed the connection twice. In the last two segments its median ping was as quick as ours (76 and 78 ms, with single pings of up to 4.7 and 3.9 seconds), and the result was the same: pinnapi first in 86.1% and 89.2%. Those two segments together hold 87,344 paired changes, with pinnapi first in 87.3%. A plain HTTPS request from the same machine to pinnfeed.io, measured the same evening, connected in 0.07 to 0.14 seconds. That shows the route to their server was quick at that moment; it says nothing about the stream itself. We do not know why the stream was slow to answer in the other segments.
 - **One machine, one place, one evening.** This measurement ran on a single machine in Europe on a Wednesday evening. Another location, hour or day can give other numbers. The GitHub runs are there to check this from other machines and at other times.
+- **Mostly basketball.** 76% of the paired changes were basketball, where pinnapi was first on 85.5%. It was first on 90.1% in hockey (77,365 changes), 94.3% in soccer (59,625) and 92.7% in American football (7,340). Tennis and other sports had under 1,000 changes each.
 - **Plans.** The PinnFeed key was on Pro, $179 a month. The pinnapi key was on Edge with the WebSocket add-on, $248 a month ($149 + $99). The cheapest plans with a WebSocket feed are PinnFeed Builder at $139 a month and pinnapi REST with the add-on at $198 a month. The pinnapi WebSocket feed is the same on every plan that offers it. PinnFeed lists both Builder and Pro as real time, and we found no faster plan on its pricing page; we tested only Pro. These are the monthly list prices on 31 December 2026.
 - **Only what both feeds carry.** A change is counted when both feeds delivered the same new price for the same selection. Changes that only one feed delivered are not in the percentages: 58,866 on pinnapi and 23,865 on PinnFeed over the two hours.
 - **Arrival, not origin.** Times are when each message reached the test machine. Neither feed's distance from Pinnacle is measured.
@@ -132,7 +133,7 @@ The result table appears on the page of the run, with the country and region of 
 
 ## Every run
 
-Every run made with the scripts in this folder from the first test start up to 31 December 2026, 00:01 UTC, including the ones that failed. Runs on GitHub after that are in the Actions tab and are added to this table when the page is updated. Only the three runs marked "30 December measurement" are counted in the figures of that section. No run is deleted from now on, including failed ones.
+Every run made with the scripts in this folder from the first test start up to 31 December 2026, 01:25 UTC, including the ones that failed. Runs on GitHub after that are in the Actions tab and are added to this table when the page is updated. Only the three runs marked "30 December measurement" are counted in the figures of that section. No run is deleted from now on, including failed ones.
 
 | Start (UTC) | Where | Measured | Paired changes | pinnapi first | What it was |
 |---|---|---|---|---|---|
@@ -145,7 +146,8 @@ Every run made with the scripts in this folder from the first test start up to 3
 | 30 Dec, 20:40:37 | Our machine, Europe | 3,600 s in 4 segments | 208,078 | 86.9% | **30 December measurement**, hour 2 |
 | 30 Dec, 23:40:54 | Our machine, Europe | 60 s | 1,067 | 84.3% | Rehearsal of the GitHub workflow on our machine. Its files were not kept |
 | 30 Dec, about 23:59 | GitHub machine | nothing | | | GitHub run #1: a test start asking for 15 seconds. The workflow refused it, because the shortest run it accepts is 60 seconds. We deleted it from the list on GitHub |
-| 31 Dec, 00:00:35 | GitHub machine, US (Azure westus2) | 60 s | 582 | 78.5% | GitHub run #2 |
+| 31 Dec, 00:00:35 | GitHub machine, US (Azure westus2) | 60 s | 582 | 78.5% | GitHub run #2. Its download was removed because it held the raw recording |
+| 31 Dec, 01:09:17 | GitHub machine, US (Azure westus2) | 900 s | 69,056 | 80.6% | GitHub run #3. Median gap 673 ms. Ping, median / longest: PinnFeed 156 / 6,203 ms, pinnapi 184 / 296 ms |
 
 GitHub run #2 used a GitHub machine in the US, so both pings are higher than from Europe: 176 ms for pinnapi and 229 ms for PinnFeed. These are round trips to the test machine, not the delay inside either feed.
 
