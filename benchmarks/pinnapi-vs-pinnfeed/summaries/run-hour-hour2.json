@@ -1,0 +1,46 @@
+{
+ "target": 3600,
+ "observed": 3600,
+ "segments": [
+  {
+   "dir": "results/2026-12-30T20-40-45-158Z",
+   "connected": [
+    "connected pinnapi -> 104.21.39.190",
+    "connected pinnfeed -> 16.192.16.206"
+   ],
+   "viaLoopback": false,
+   "observedSeconds": 900,
+   "stoppedEarly": null
+  },
+  {
+   "dir": "results/2026-12-30T20-55-48-069Z",
+   "connected": [
+    "connected pinnapi -> 172.67.148.86",
+    "connected pinnfeed -> 16.192.16.206"
+   ],
+   "viaLoopback": false,
+   "observedSeconds": 900,
+   "stoppedEarly": null
+  },
+  {
+   "dir": "results/2026-12-30T21-10-50-941Z",
+   "connected": [
+    "connected pinnapi -> 104.21.39.190",
+    "connected pinnfeed -> 16.192.16.206"
+   ],
+   "viaLoopback": false,
+   "observedSeconds": 900,
+   "stoppedEarly": null
+  },
+  {
+   "dir": "results/2026-12-30T21-25-53-373Z",
+   "connected": [
+    "connected pinnapi -> 104.21.39.190",
+    "connected pinnfeed -> 16.192.16.206"
+   ],
+   "viaLoopback": false,
+   "observedSeconds": 900,
+   "stoppedEarly": null
+  }
+ ]
+}
