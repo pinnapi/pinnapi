@@ -1,7 +1,10 @@
 # Runs the pinnapi vs PinnFeed WebSocket comparison on a GitHub machine.
-# Started by hand from the Actions tab ("Run workflow"). Nothing runs on a schedule.
+# Started by hand only: Actions tab, this workflow, "Run workflow". There is no schedule.
 # Needs two repository secrets: PINNAPI_KEY and PINNFEED_KEY (Settings > Secrets and variables > Actions).
-# The result table appears on the run's page; the raw recordings are attached to the run as a download.
+# The result table appears on the run's page, with the country and region of the machine next to both pings.
+# Attached to the run as a download: the summary file of each segment, the log, the arrival times of every matched
+# price change (timings.csv: no prices, games or markets) and the output of the stricter check.
+# The raw recording is deleted on the machine and never published: it holds PinnFeed's prices.
 name: Benchmark (pinnapi and PinnFeed)
 
 on:
@@ -39,6 +42,18 @@ jobs:
       - name: Check the pairing logic (no network)
         run: node measure.mjs --selftest
 
+      - name: Where this machine is
+        run: |
+          # Country and region only. The machine's address is never printed or stored.
+          geo=$(curl -s -m 10 https://ipinfo.io/json | node -e 'let b="";process.stdin.on("data",d=>b+=d).on("end",()=>{try{const j=JSON.parse(b);if(/^[A-Z]{2}$/.test(j.country||""))console.log([j.country,String(j.region||"").replace(/[^A-Za-z .-]/g,"")].filter(Boolean).join(", "))}catch{}})' || true)
+          # GitHub's machines run in Azure, which tells a machine its own region (for example westus2)
+          azure=$(curl -s -m 5 --noproxy "*" -H "Metadata: true" "http://169.254.169.254/metadata/instance/compute/location?api-version=2021-02-01&format=text" || true)
+          case "$azure" in ""|*[!a-z0-9]*) azure="" ;; esac
+          place="${geo:-country not found}"
+          if [ -n "$azure" ]; then place="$place (Azure $azure)"; fi
+          echo "$place" > runner-location.txt
+          echo "Test machine: $place"
+
       - name: Measure
         env:
           PINNAPI_KEY: ${{ secrets.PINNAPI_KEY }}
@@ -61,23 +76,38 @@ jobs:
           node run-hour.cjs "$RUN_SECONDS" 900
           rm -f "$GITHUB_WORKSPACE/.env"
 
+      - name: Arrival times and the stricter check
+        if: always()
+        run: |
+          rm -f "$GITHUB_WORKSPACE/.env"
+          if [ -d results ]; then
+            node export-timings.mjs
+            for d in results/*/; do
+              if [ -f "$d/raw.jsonl" ]; then node check-pairs.cjs "$d"; fi
+            done > results/strict-check.txt 2>&1
+            cat results/strict-check.txt
+          fi
+
       - name: Result table
         if: always()
         run: node ci-summary.cjs >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Compress the raw recordings
+      - name: Delete the raw recordings
         if: always()
         run: |
           rm -f "$GITHUB_WORKSPACE/.env"
-          if [ -d results ]; then find results -name raw.jsonl -exec gzip -9 {} \; ; fi
+          if [ -d results ]; then find results -name 'raw.jsonl*' -delete; fi
 
-      - name: Attach the recordings and logs
+      - name: Attach the summaries, the log, the arrival times and the stricter check
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: benchmark-run-${{ github.run_id }}
           path: |
-            benchmarks/pinnapi-vs-pinnfeed/results/
+            benchmarks/pinnapi-vs-pinnfeed/results/*/summary.json
+            benchmarks/pinnapi-vs-pinnfeed/results/timings.csv
+            benchmarks/pinnapi-vs-pinnfeed/results/strict-check.txt
+            benchmarks/pinnapi-vs-pinnfeed/runner-location.txt
             benchmarks/pinnapi-vs-pinnfeed/run-hour.log
             benchmarks/pinnapi-vs-pinnfeed/run-hour.json
           if-no-files-found: warn
