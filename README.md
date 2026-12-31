@@ -121,6 +121,7 @@ Pinnacle is the market's reference price — a low-margin, high-limit book that 
 | REST markets | `GET /kit/v1/markets` | Live or prematch snapshots for a sport |
 | REST event | `GET /kit/v1/details` | One live event, full structure |
 | REST prematch | `GET /kit/v1/prematch/{fixtures,markets,lines}` | Pre-game boards |
+| Closing odds | `GET /kit/v1/closing`, `/closing/clv` | Opening and closing price of started games, with the no-vig closing price, for CLV. Since 9 October 2026 |
 | Drops buffer | `GET /api/drops` | "What just dropped" without an open connection |
 | **SSE streams** | `/odds-drop`, `/odds-drop-prematch` | Real-time drop alerts (the point of the product) |
 | WebSocket | `/ws/feed` (add-on) | Every raw Pinnacle frame, byte-identical |
@@ -133,6 +134,7 @@ Stream alerts carry `from_price`, `to_price`, `sect`, `outcome` and `nvp`. The `
 
 - [Pinnacle Odds API: what it covers and how to call it](https://pinnapi.com/pinnacle-odds-api)
 - [Pinnacle WebSocket API: the raw live feed](https://pinnapi.com/pinnacle-websocket-api)
+- [Pinnacle closing odds API: closing lines and the no-vig closing price](https://pinnapi.com/pinnacle-closing-odds-api)
 - [How to get Pinnacle odds](https://pinnapi.com/how-to-get-pinnacle-odds)
 - [Pinnacle API in Python: quick start](https://pinnapi.com/pinnacle-api-python)
 - [How to get an API key](https://pinnapi.com/pinnacle-api-key)
@@ -162,7 +164,7 @@ Stream alerts carry `from_price`, `to_price`, `sect`, `outcome` and `nvp`. The `
 
 **Is there a free tier?** A free key (no card, never expires) covers all REST endpoints at 150 requests a day, 20 a minute. SSE drop streams are on paid plans, from $99/mo.
 
-**Historical odds?** No — this is a real-time feed. Buffer the stream yourself, or query `/api/drops` for recent drops.
+**Historical odds?** Closing odds, yes: `GET /kit/v1/closing` returns the opening and closing prematch price and the no-vig closing price of every started game, since 9 October 2026 for the main sports and 18 November 2026 for all. It is in every paid plan, and a free key can look up one game per request. There is no archive of every price change: for that, buffer the stream yourself.
 
 **Docs?** Human docs at [pinnapi.com/docs](https://pinnapi.com/docs) · LLM-friendly single-file reference at [pinnapi.com/llms-full.txt](https://pinnapi.com/llms-full.txt) · guides on the [blog](https://pinnapi.com/blog).
 
