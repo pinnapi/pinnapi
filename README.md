@@ -106,7 +106,7 @@ More in [rust/](rust).
 
 We timed our WebSocket feed against PinnFeed's for two hours of live games on 30 December 2026. Both feeds delivered 613,276 identical price changes, and pinnapi delivered 87.0% of them first.
 
-We ran this test ourselves, on one evening, from one machine in Europe, and PinnFeed's connection was often slow to answer during it. In the two 15-minute segments where its typical ping was as quick as ours, pinnapi was first on 87.3%. Other places and times can give other numbers.
+We ran this test ourselves, on one evening, from one machine in Europe, and PinnFeed's connection was often slow to answer during it. In the two 15-minute segments where its typical ping was as quick as ours, pinnapi was first on 87.3%. Other places and times can give other numbers. A 15-minute run on a GitHub machine in the US on 31 December had pinnapi first on 80.6% of 69,056 shared price changes.
 
 The method, the scripts, every run and its result are in [benchmarks/pinnapi-vs-pinnfeed](benchmarks/pinnapi-vs-pinnfeed).
 
