@@ -5,11 +5,12 @@
 [![CI](https://github.com/pinnapi/pinnapi/actions/workflows/ci.yml/badge.svg)](https://github.com/pinnapi/pinnapi/actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-**TL;DR:** Pinnacle closed its own public API on 23 July 2025. [pinnapi](https://pinnapi.com) is an independent API for Pinnacle's live and prematch odds across 14 sports, with official Python, Node.js, Go and Rust clients: `pip install pinnapi` or `npm install pinnapi`.
+**TL;DR:** Pinnacle closed its own public API on 23 July 2025. [pinnapi](https://pinnapi.com) is an independent API for Pinnacle's live and prematch odds across 14 sports, plus closing odds for closing line value (CLV), with official Python, Node.js, Go and Rust clients: `pip install pinnapi` or `npm install pinnapi`.
 
 - **Free key** at [pinnapi.com](https://pinnapi.com/): 20 requests a minute and 150 a day, live and prematch in real time with no added delay, no card, never expires. No Pinnacle account is needed.
 - **Paid plans from $99 a month** add drop alerts over Server-Sent Events and a raw WebSocket feed of every Pinnacle odds frame.
-- **Speed, measured:** live prices are in the API a median of about 50 ms after they reach our servers (99% within about 150 ms). Current figures, no key needed: https://pinnapi.com/speed
+- **Closing odds for CLV:** the opening and closing price of every started game, with the no-vig closing price, since 9 October 2026. Included in every paid plan; a free key can look up one game per request. Details: [Pinnacle closing odds API](https://pinnapi.com/pinnacle-closing-odds-api).
+- **Speed, measured:** live prices are in the API a median of about 50 ms after they reach our servers. Current figures, no key needed: https://pinnapi.com/speed
 - Not affiliated with Pinnacle.
 
 > **Does Pinnacle still have a public API?** No. Pinnacle closed its public API on **July 23, 2025** — only bespoke commercial/academic access remains. [pinnapi](https://pinnapi.com) is an independent **drop-in alternative to the Pinnacle API**: the same familiar response shape, served from its own real-time feed. Swap the base URL and API key in existing Pinnacle-style client code; no Pinnacle account needed.
@@ -164,7 +165,7 @@ Stream alerts carry `from_price`, `to_price`, `sect`, `outcome` and `nvp`. The `
 
 **Is there a free tier?** A free key (no card, never expires) covers all REST endpoints at 150 requests a day, 20 a minute. SSE drop streams are on paid plans, from $99/mo.
 
-**Historical odds?** Closing odds, yes: `GET /kit/v1/closing` returns the opening and closing prematch price and the no-vig closing price of every started game, since 9 October 2026 for the main sports and 18 November 2026 for all. It is in every paid plan, and a free key can look up one game per request. There is no archive of every price change: for that, buffer the stream yourself.
+**Historical odds?** Closing odds, yes: `GET /kit/v1/closing` returns the opening and closing prematch price and the no-vig closing price of every started game, since 9 or 10 October 2026 for most sports, and between 18 and 21 November 2026 for tennis, boxing, golf and MMA. It is in every paid plan, and a free key can look up one game per request. There is no archive of every price change: for that, buffer the stream yourself.
 
 **Docs?** Human docs at [pinnapi.com/docs](https://pinnapi.com/docs) · LLM-friendly single-file reference at [pinnapi.com/llms-full.txt](https://pinnapi.com/llms-full.txt) · guides on the [blog](https://pinnapi.com/blog).
 
